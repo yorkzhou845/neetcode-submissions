@@ -1,0 +1,18 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:#recursion
+    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
+        if root is None:
+            return []
+        
+        right = self.rightSideView(root.right)
+        left = self.rightSideView(root.left)
+
+        right.extend(left[len(right):])#tells how many are covered by the right side arleady
+        
+        return [root.val] + right
